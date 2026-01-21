@@ -4,16 +4,18 @@ import {
   View,
   Document,
   PDFViewer,
-  PDFDownloadLink,
+  pdf,
 } from "@react-pdf/renderer";
 import { styles } from "./style";
-import { Table, TD, TH, TR } from "@ag-media/react-pdf-table";
-import { tableData, totalData } from "./data";
+import { TD, TR } from "@ag-media/react-pdf-table";
+import { tableData } from "./data";
+import CustomTable from "./Table";
+import { tableStyles } from "./tableStyles";
 
 export default function Invoice2() {
   const InvoicePDF = () => (
     <Document>
-      <Page size="A4" style={styles.page}>
+      <Page size="A4" orientation="landscape" style={styles.page}>
         <View style={styles.header}>
           <View>
             <Text style={[styles.title, styles.textBold]}>INVOICE</Text>
@@ -34,50 +36,87 @@ export default function Invoice2() {
         </View>
 
         {/* Render the table */}
-        <Table style={styles.table}>
-          <TH style={[styles.tableHeader, styles.textBold]}>
-            <TD style={styles.td}>Description</TD>
-            <TD style={styles.td}>Quantity</TD>
-            <TD style={styles.td}>Unit Price</TD>
-            <TD style={styles.td}>Total</TD>
-          </TH>
+        <CustomTable
+          headers={[
+            "Thumbnail",
+            "Product Name",
+            "Variation",
+            "Quantity",
+            "Price",
+            "Total",
+            "Shelf Life",
+            "CBM",
+            "Weight",
+            "Note",
+          ]}
+          weightings={[1, 3, 1, 1, 1, 1, 1, 0.5, 1, 1]}
+        >
           {tableData.map((item, index) => (
-            <TR key={index}>
-              <TD style={styles.td}>{item.description}</TD>
-              <TD style={styles.td}>{item.quantity}</TD>
-              <TD style={styles.td}>${item.unitPrice.toFixed(2)}</TD>
-              <TD style={styles.td}>${item.total.toFixed(2)}</TD>
+            <TR key={index} wrap={false}>
+              <TD style={tableStyles.td}>
+                <View style={styles.thumbnail}>
+                  {/* Placeholder for thumbnail - you can add Image component here */}
+                </View>
+              </TD>
+              <TD style={tableStyles.td}>
+                <Text>{item.productName}</Text>
+              </TD>
+              <TD style={tableStyles.td}>{item.variation}</TD>
+              <TD style={tableStyles.td}>{item.quantity}</TD>
+              <TD style={tableStyles.td}>{item.price}</TD>
+              <TD style={tableStyles.td}>{item.total}</TD>
+              <TD style={tableStyles.td}>{item.shelfLife}</TD>
+              <TD style={tableStyles.td}>{item.cbm}</TD>
+              <TD style={tableStyles.td}>{item.weight}</TD>
+              <TD style={tableStyles.td}>{item.note}</TD>
             </TR>
           ))}
-        </Table>
+          {/* Total Row - Static */}
+          <TR wrap={false}>
+            <TD style={[tableStyles.td, tableStyles.totalRow]}>
+              <Text>-</Text>
+            </TD>
+            <TD style={[tableStyles.td, tableStyles.totalRow]}>
+              <Text style={styles.textBold}>Total</Text>
+            </TD>
+            <TD style={[tableStyles.td, tableStyles.totalRow]}>
+              <Text>-</Text>
+            </TD>
+            <TD style={[tableStyles.td, tableStyles.totalRow, tableStyles.rightAlign]}>
+              <Text style={styles.textBold}>426</Text>
+            </TD>
+            <TD style={[tableStyles.td, tableStyles.totalRow]}>
+              <Text>-</Text>
+            </TD>
+            <TD style={[tableStyles.td, tableStyles.totalRow, tableStyles.rightAlign]}>
+              <Text style={styles.textBold}>$12,892.200</Text>
+            </TD>
+            <TD style={[tableStyles.td, tableStyles.totalRow]}>
+              <Text>-</Text>
+            </TD>
+            <TD style={[tableStyles.td, tableStyles.totalRow, tableStyles.rightAlign]}>
+              <Text style={styles.textBold}>5.89</Text>
+            </TD>
+            <TD style={[tableStyles.td, tableStyles.totalRow, tableStyles.rightAlign]}>
+              <Text style={styles.textBold}>3,009.790 KG</Text>
+            </TD>
+            <TD style={[tableStyles.td, tableStyles.totalRow]}>
+              <Text>-</Text>
+            </TD>
+          </TR>
+        </CustomTable>
 
-        <View style={styles.totals}>
-          <View
-            style={{
-              minWidth: "256px",
-            }}
-          >
-            {totalData.map((item) => (
-              <View
-                style={{
-                  flexDirection: "row",
-                  justifyContent: "space-between",
-                  marginBottom: "8px",
-                }}
-              >
-                <Text style={item.label === "Total" ? styles.textBold : {}}>
-                  {item.label}
-                </Text>
-                <Text style={item.label === "Total" ? styles.textBold : {}}>
-                  {item.value}
-                </Text>
-              </View>
-            ))}
-          </View>
-        </View>
+
+
       </Page>
     </Document>
   );
+  const handleOpenPDF = async () => {
+    const blob = await pdf(<InvoicePDF />).toBlob();
+    const url = URL.createObjectURL(blob);
+    window.open(url, "_blank");
+  };
+
   return (
     <div className="max-w-2xl mx-auto my-10">
       <div className="w-full h-[500px]">
@@ -86,11 +125,12 @@ export default function Invoice2() {
         </PDFViewer>
       </div>
       <div className="mt-6 flex justify-center">
-        <PDFDownloadLink document={<InvoicePDF />} fileName="invoice.pdf">
-          <button className="flex items-center bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition duration-300">
-            Download PDF
-          </button>
-        </PDFDownloadLink>
+        <button
+          onClick={handleOpenPDF}
+          className="flex items-center bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition duration-300"
+        >
+          Open PDF in New Tab
+        </button>
       </div>
     </div>
   );

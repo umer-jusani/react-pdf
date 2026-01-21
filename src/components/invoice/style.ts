@@ -29,14 +29,35 @@ export const styles = StyleSheet.create({
   },
   table: {
     width: "100%",
-    borderColor: "1px solid #f3f4f6",
     margin: "20px 0",
+    border: "none",
   },
   tableHeader: {
-    backgroundColor: "#e5e5e5",
+    backgroundColor: "#f3f4f6",
+    borderBottomWidth: 1,
+    borderBottomColor: "#d1d5db",
   },
   td: {
-    padding: 6,
+    paddingVertical: 6,
+    paddingHorizontal: 5,
+    fontSize: 10,
+    borderBottomWidth: 0.7,
+    borderBottomColor: "#d1d5db",
+  },
+  tableRow: {
+    break: false,
+    minHeight: 50,
+  },
+  thumbnail: {
+    width: 40,
+    height: 40,
+    backgroundColor: "#e5e7eb",
+    borderRadius: 4,
+  },
+  productName: {
+    fontSize: 9,
+    lineHeight: 1.4,
+    width: 180,
   },
   totals: {
     display: "flex",
