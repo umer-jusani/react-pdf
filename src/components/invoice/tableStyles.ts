@@ -8,7 +8,7 @@ export const tableStyles = StyleSheet.create({
   },
   tableHeader: {
     backgroundColor: "#f3f4f6",
-    borderBottomWidth: 1,
+    borderBottomWidth: 0.7,
     borderBottomColor: "#d1d5db",
   },
   textBold: {
@@ -25,11 +25,9 @@ export const tableStyles = StyleSheet.create({
     minHeight: 50,
   },
   totalRow: {
-    backgroundColor: "#f9fafb",
-    borderTopWidth: 1,
+    borderTopWidth: 0.7,
     borderTopColor: "#d1d5db",
-    borderBottomWidth: 1,
-    borderBottomColor: "#d1d5db",
+    borderBottomWidth: 0,
   },
   rightAlign: {
     textAlign: "right",

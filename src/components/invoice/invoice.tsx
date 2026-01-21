@@ -49,7 +49,7 @@ export default function Invoice2() {
             "Weight",
             "Note",
           ]}
-          weightings={[1, 3, 1, 1, 1, 1, 1, 0.5, 1, 1]}
+          weightings={[1, 3, 1, 1, 0.8, 1, 1, 0.5, 1.2, 1]}
         >
           {tableData.map((item, index) => (
             <TR key={index} wrap={false}>
@@ -74,31 +74,39 @@ export default function Invoice2() {
           {/* Total Row - Static */}
           <TR wrap={false}>
             <TD style={[tableStyles.td, tableStyles.totalRow]}>
-              <Text>-</Text>
+              <Text></Text>
+            </TD>
+            <TD style={[tableStyles.td, tableStyles.totalRow]}>
+              <Text></Text>
             </TD>
             <TD style={[tableStyles.td, tableStyles.totalRow]}>
               <Text style={styles.textBold}>Total</Text>
             </TD>
             <TD style={[tableStyles.td, tableStyles.totalRow]}>
-              <Text>-</Text>
-            </TD>
-            <TD style={[tableStyles.td, tableStyles.totalRow, tableStyles.rightAlign]}>
-              <Text style={styles.textBold}>426</Text>
-            </TD>
-            <TD style={[tableStyles.td, tableStyles.totalRow]}>
-              <Text>-</Text>
-            </TD>
-            <TD style={[tableStyles.td, tableStyles.totalRow, tableStyles.rightAlign]}>
-              <Text style={styles.textBold}>$12,892.200</Text>
+              <View style={{ flexDirection: "row", justifyContent: "flex-end" }}>
+                <Text style={styles.textBold}>426</Text>
+              </View>
             </TD>
             <TD style={[tableStyles.td, tableStyles.totalRow]}>
               <Text>-</Text>
             </TD>
-            <TD style={[tableStyles.td, tableStyles.totalRow, tableStyles.rightAlign]}>
-              <Text style={styles.textBold}>5.89</Text>
+            <TD style={[tableStyles.td, tableStyles.totalRow]}>
+              <View style={{ flexDirection: "row", justifyContent: "flex-end" }}>
+                <Text style={styles.textBold}>$12,892.200</Text>
+              </View>
             </TD>
-            <TD style={[tableStyles.td, tableStyles.totalRow, tableStyles.rightAlign]}>
-              <Text style={styles.textBold}>3,009.790 KG</Text>
+            <TD style={[tableStyles.td, tableStyles.totalRow]}>
+              <Text>-</Text>
+            </TD>
+            <TD style={[tableStyles.td, tableStyles.totalRow]}>
+              <View style={{ flexDirection: "row", justifyContent: "flex-end" }}>
+                <Text style={styles.textBold}>5.89</Text>
+              </View>
+            </TD>
+            <TD style={[tableStyles.td, tableStyles.totalRow]}>
+              <View style={{ flexDirection: "row", justifyContent: "flex-end" }}>
+                <Text style={styles.textBold}>3,009.790 KG</Text>
+              </View>
             </TD>
             <TD style={[tableStyles.td, tableStyles.totalRow]}>
               <Text>-</Text>
